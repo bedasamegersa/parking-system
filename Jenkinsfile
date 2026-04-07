@@ -6,21 +6,21 @@ pipeline {
         stage('Install Dependencies') {
             steps {
                 echo 'Installing dependencies...'
-                sh 'cd backend && npm install'
+                sh 'npm install'
             }
         }
 
         stage('Run Tests') {
             steps {
                 echo 'Running tests...'
-                sh 'node backend/test.js'
+                sh 'node test.js'
             }
         }
 
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker image...'
-                sh 'docker build -t parking-app -f docker/Dockerfile .'
+                sh 'docker build -t parking-app .'
             }
         }
 
@@ -42,10 +42,10 @@ pipeline {
 
     post {
         success {
-            echo 'Pipeline executed successfully! Application deployed.'
+            echo 'Pipeline executed successfully!'
         }
         failure {
-            echo 'Pipeline failed! Please check logs.'
+            echo 'Pipeline failed!'
         }
     }
 }
