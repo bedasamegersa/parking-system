@@ -1,8 +1,12 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'node:18'
+            args '-u root:root' // optional, runs as root to allow npm install
+        }
+    }
 
     stages {
-
         stage('Install Dependencies') {
             steps {
                 echo 'Installing dependencies...'
